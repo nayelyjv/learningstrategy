@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprendizaje Adaptativo: Innovación en la Educación Digital</title>
+    <style>
+        /* =========================================
+           RESET Y TIPOGRAFÍA BASE (MOBILE FIRST)
+           ========================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* =========================================
+           CONTENEDOR PRINCIPAL
+           ========================================= */
+        .infografia-contenedor {
+            max-width: 850px;
+            width: 100%;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 2rem 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.1);
+        }
+
+        /* =========================================
+           CABECERA (TÍTULO Y SUBTÍTULO)
+           ========================================= */
+        .cabecera-infografia {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #dbeafe;
+        }
+
+        .cabecera-infografia h1 {
+            font-size: 1.75rem;
+            color: #1E3A8A;
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+            font-weight: 800;
+        }
+
+        .cabecera-infografia .subtitulo {
+            font-size: 1rem;
+            color: #3B82F6;
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* =========================================
+           LISTA SEMÁNTICA (ESTRUCTURA DE 2 COLUMNAS)
+           ========================================= */
+        ul.lista-interactiva {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem; /* Espaciado generoso para legibilidad */
+        }
+
+        ul.lista-interactiva li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.25rem;
+            padding: 1.5rem; /* Área táctil amplia para dispositivos móviles (touch target) */
+            border-radius: 12px;
+            transition: all 0.4s ease-in-out;
+            background-color: transparent;
+            border: 1px solid transparent;
+        }
+
+        /* Efecto sutil de elevación al pasar el cursor */
+        ul.lista-interactiva li:hover {
+            background-color: #f0f7ff;
+            border-color: #dbeafe;
+            transform: translateX(5px);
+        }
+
+        /* =========================================
+           EFECTO #18: DESPLAZAMIENTO DEL ÍCONO (SEMICÍRCULO)
+           ========================================= */
+        .contenedor-icono {
+            position: relative;
+            width: 55px;
+            height: 55px;
+            flex-shrink: 0; /* Evita que el icono se encoja */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 200px; /* Añade profundidad para la rotación 3D */
+            overflow: hidden; 
+            border-radius: 50%;
+        }
+
+        .contenedor-icono .emoji {
+            position: relative;
+            z-index: 10; /* Mantiene el emoji por encima de los pseudoelementos */
+            font-size: 1.6rem;
+            pointer-events: none; /* Evita que el hover sobre el emoji rompa el hover del li */
+        }
+
+        /* Estilos base para ambos semicírculos */
+        .contenedor-icono::before,
+        .contenedor-icono::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            transition: all 0.4s ease-in-out; 
+            /* 
+               NOTA DIDÁCTICA: Para ajustar la velocidad de la rotación del semicírculo, 
+               cambia el valor de 'transition' en esta línea (ej. 0.6s para más lento, 0.2s para más rápido).
+            */
+        }
+
+        /* Semicírculo izquierdo (Siempre visible, color azul claro) */
+        .contenedor-icono::before {
+            background-color: #93C5FD;
+            clip-path: inset(0 50% 0 0); /* Recorta solo la mitad izquierda */
+            z-index: 2;
+        }
+
+        /* Semicírculo derecho (Inicialmente oculto al rotarse, color azul medio) */
+        .contenedor-icono::after {
+            background-color: #3B82F6;
+            clip-path: inset(0 0 0 50%); /* Recorta solo la mitad derecha */
+            z-index: 1;
+            transform-origin: left center; /* El punto de anclaje es el borde izquierdo */
+            transform: rotateY(180deg); /* Lo rota 180 grados para esconderlo detrás del izquierdo */
+        }
+
+        /* Al hacer hover sobre el ítem, el semicírculo derecho se desliza/rota para completar el círculo */
+        ul.lista-interactiva li:hover .contenedor-icono::after {
+            transform: rotateY(0deg);
+        }
+
+        /* =========================================
+           BLOQUE DE TEXTO
+           ========================================= */
+        .contenedor-texto {
+            flex: 1;
+            padding-top: 0.25rem; /* Alineación visual sutil con el icono */
+        }
+
+        .titulo-item {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1E3A8A; /* Azul oscuro para títulos */
+            margin: 0 0 0.5rem 0;
+            display: inline-block;
+            padding-bottom: 6px; /* Espacio para que se dibuje la línea ondulada debajo */
+            position: relative;
+            
+            /* 
+               =========================================
+               EFECTO #24: LÍNEA DE MENÚ ONDULADA (SVG BASE64)
+               =========================================
+               
+               NOTA DIDÁCTICA: Para cambiar la línea ondulada, reemplaza la cadena de texto 
+               que empieza con 'data:image/svg+xml;base64,...' por el Base64 de tu propio SVG.
+            */
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDEyIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj48cGF0aCBkPSJNMCA2YzIwMC02IDQwMCA2IDYwMCAwczQwMC02IDYwMCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiMzQjgyRjYiIHN0cm9rZS13aWR0aD0iNCIvPjwvc3ZnPg==');
+            background-repeat: repeat-x;
+            background-size: 300px 8px;
+            background-position: -300px 100%; /* Inicialmente empujado hacia la izquierda (invisible) */
+            transition: background-position 0.4s ease-in-out;
+        }
+
+        /* Revelar la onda al hacer hover y activar la animación de movimiento */
+        ul.lista-interactiva li:hover .titulo-item {
+            background-position: 0 100%; /* La lleva a su posición original (revelado) */
+            animation: mover-onda 1.5s linear infinite; /* Animación continua horizontal */
+        }
+
+        /* Animación de keyframes para mover la onda horizontalmente */
+        @keyframes mover-onda {
+            0% { background-position: 0 100%; }
+            100% { background-position: 300px 100%; } /* Se mueve exactamente el ancho del SVG (300px) para un bucle perfecto */
+        }
+
+        .descripcion-item {
+            font-size: 0.95rem;
+            color: #475569;
+            margin: 0;
+        }
+
+        /* =========================================
+           PIE DE PÁGINA
+           ========================================= */
+        footer.pie-de-pagina {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #e2e8f0;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        footer.pie-de-pagina p {
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+
+        footer.pie-de-pagina p:last-child {
+            margin-bottom: 0;
+            font-weight: 600;
+            color: #1E3A8A;
+        }
+
+        /* =========================================
+           RESPONSIVE (TABLET Y ESCRITORIO)
+           ========================================= */
+        @media (min-width: 768px) {
+            body {
+                padding: 3rem 2rem;
+            }
+
+            .infografia-contenedor {
+                padding: 3rem;
+            }
+
+            /* Escalado de Cabecera */
+            .cabecera-infografia {
+                margin-bottom: 3rem;
+                padding-bottom: 2.5rem;
+            }
+
+            .cabecera-infografia h1 {
+                font-size: 2.4rem;
+            }
+
+            .cabecera-infografia .subtitulo {
+                font-size: 1.15rem;
+            }
+
+            ul.lista-interactiva {
+                gap: 2rem;
+            }
+
+            ul.lista-interactiva li {
+                padding: 2rem;
+                gap: 1.5rem;
+            }
+
+            /* Agrandar iconos en pantallas grandes */
+            .contenedor-icono {
+                width: 65px;
+                height: 65px;
+            }
+
+            .contenedor-icono .emoji {
+                font-size: 1.8rem;
+            }
+
+            /* Agrandar tipografía en pantallas grandes */
+            .titulo-item {
+                font-size: 1.35rem;
+            }
+
+            .descripcion-item {
+                font-size: 1.05rem;
+            }
+
+            footer.pie-de-pagina {
+                font-size: 0.9rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                text-align: left;
+                gap: 1rem;
+            }
+            
+            footer.pie-de-pagina p {
+                margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="infografia-contenedor">
+        
+        <header class="cabecera-infografia">
+            <h1>Aprendizaje Adaptativo: Innovación en la Educación Digital</h1>
+            <p class="subtitulo">Cómo la inteligencia artificial y las estrategias personalizadas transforman el proceso de enseñanza-aprendizaje en entornos educativos modernos</p>
+        </header>
+
+        <ul class="lista-interactiva">
+            
+            <li>
+                <div class="contenedor-icono">
+                    <span class="emoji">📊</span>
+                </div>
+                <div class="contenedor-texto">
+                    <h3 class="titulo-item">Impacto del aprendizaje adaptativo en el rendimiento</h3>
+                    <p class="descripcion-item">El estudio demuestra que la implementación de estrategias de aprendizaje adaptativo tiene un impacto positivo en el rendimiento académico de los estudiantes. Al utilizar plataformas digitales, se logra mejorar la comprensión de los contenidos y el desarrollo de competencias, evidenciando un progreso significativo frente a métodos tradicionales.</p>
+                </div>
+            </li>
+
+            <li>
+                <div class="contenedor-icono">
+                    <span class="emoji">🧩</span>
+                </div>
+                <div class="contenedor-texto">
+                    <h3 class="titulo-item">Personalización del proceso de aprendizaje</h3>
+                    <p class="descripcion-item">El aprendizaje adaptativo permite diseñar rutas educativas personalizadas según el nivel, ritmo y necesidades de cada estudiante. Esto facilita que cada alumno avance de manera individual, reforzando sus debilidades y potenciando sus habilidades, lo que mejora la experiencia de aprendizaje.</p>
+                </div>
+            </li>
+
+            <li>
+                <div class="contenedor-icono">
+                    <span class="emoji">🤖</span>
+                </div>
+                <div class="contenedor-texto">
+                    <h3 class="titulo-item">Uso de inteligencia artificial y análisis de datos</h3>
+                    <p class="descripcion-item">Las plataformas adaptativas emplean algoritmos y herramientas de inteligencia artificial para analizar el desempeño del estudiante en tiempo real. Gracias a esto, pueden ofrecer contenidos, actividades y retroalimentación ajustados a su progreso, optimizando así el proceso educativo.</p>
+                </div>
+            </li>
+
+            <li>
+                <div class="contenedor-icono">
+                    <span class="emoji">🔄</span>
+                </div>
+                <div class="contenedor-texto">
+                    <h3 class="titulo-item">Integración con metodologías activas</h3>
+                    <p class="descripcion-item">El estudio señala que el aprendizaje adaptativo es más efectivo cuando se combina con otras estrategias educativas como el aula invertida, el aprendizaje autónomo y el microlearning. Estas metodologías fomentan una participación activa del estudiante y mejoran la asimilación de conocimientos.</p>
+                </div>
+            </li>
+
+            <li>
+                <div class="contenedor-icono">
+                    <span class="emoji">📈</span>
+                </div>
+                <div class="contenedor-texto">
+                    <h3 class="titulo-item">Implementación mediante un modelo estructurado</h3>
+                    <p class="descripcion-item">Para lograr resultados efectivos, el aprendizaje adaptativo debe aplicarse a través de un modelo organizado que incluya actividades antes, durante y después de clase. Además, el seguimiento constante por parte del docente permite tomar decisiones oportunas para mejorar el aprendizaje.</p>
+                </div>
+            </li>
+
+        </ul>
+
+        <footer class="pie-de-pagina">
+            <p>Fuente: Improving the learning-teaching process through adaptive learning strategy<br>DOI: 10.1186/s40561-024-00314-9</p>
+            <p>Diseñado por: Nayely Jimenez</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
